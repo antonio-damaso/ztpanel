@@ -2,10 +2,10 @@
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
-import InputText from 'primevue/inputtext'
-import Password from 'primevue/password'
-import Button from 'primevue/button'
-import Message from 'primevue/message'
+import InputText from 'openvue/inputtext'
+import Password from 'openvue/password'
+import Button from 'openvue/button'
+import Message from 'openvue/message'
 
 const auth = useAuthStore()
 const router = useRouter()

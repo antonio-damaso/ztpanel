@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Panel from 'primevue/panel'
+import Panel from 'openvue/panel'
 
 defineProps<{ network: Record<string, any> }>()
 </script>

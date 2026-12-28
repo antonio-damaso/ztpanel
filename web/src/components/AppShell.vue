@@ -3,10 +3,10 @@ import { onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { useOrgsStore } from '../stores/orgs'
-import Menu from 'primevue/menu'
-import Dialog from 'primevue/dialog'
-import InputText from 'primevue/inputtext'
-import Button from 'primevue/button'
+import Menu from 'openvue/menu'
+import Dialog from 'openvue/dialog'
+import InputText from 'openvue/inputtext'
+import Button from 'openvue/button'
 
 const router = useRouter()
 const route = useRoute()

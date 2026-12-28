@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { useToast } from 'primevue/usetoast'
+import { useToast } from 'openvue/usetoast'
 import { api, errorMessage } from '../api/client'
-import DataTable from 'primevue/datatable'
-import Column from 'primevue/column'
-import Button from 'primevue/button'
-import Tag from 'primevue/tag'
-import Skeleton from 'primevue/skeleton'
+import DataTable from 'openvue/datatable'
+import Column from 'openvue/column'
+import Button from 'openvue/button'
+import Tag from 'openvue/tag'
+import Skeleton from 'openvue/skeleton'
 
 interface ActivityEntry {
   time: string

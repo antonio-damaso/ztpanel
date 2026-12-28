@@ -1,22 +1,23 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { useToast } from 'primevue/usetoast'
-import { useConfirm } from 'primevue/useconfirm'
+import { useToast } from 'openvue/usetoast'
+import { useConfirm } from 'openvue/useconfirm'
 import { api, errorMessage } from '../api/client'
-import Tabs from 'primevue/tabs'
-import TabList from 'primevue/tablist'
-import Tab from 'primevue/tab'
-import TabPanels from 'primevue/tabpanels'
-import TabPanel from 'primevue/tabpanel'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
-import InputNumber from 'primevue/inputnumber'
-import Checkbox from 'primevue/checkbox'
-import Tag from 'primevue/tag'
-import Skeleton from 'primevue/skeleton'
+import Tabs from 'openvue/tabs'
+import TabList from 'openvue/tablist'
+import Tab from 'openvue/tab'
+import TabPanels from 'openvue/tabpanels'
+import TabPanel from 'openvue/tabpanel'
+import Button from 'openvue/button'
+import InputText from 'openvue/inputtext'
+import InputNumber from 'openvue/inputnumber'
+import Checkbox from 'openvue/checkbox'
+import Tag from 'openvue/tag'
+import Skeleton from 'openvue/skeleton'
 import NetworkMembers from '../components/NetworkMembers.vue'
 import NetworkSettings from '../components/NetworkSettings.vue'
+import NetworkFlowRules from '../components/NetworkFlowRules.vue'
 import NetworkAdvanced from '../components/NetworkAdvanced.vue'
 
 const props = defineProps<{ id: string }>()
@@ -130,6 +131,7 @@ function confirmDeleteNetwork() {
           <Tab value="overview">Overview</Tab>
           <Tab value="members">Members</Tab>
           <Tab value="settings">Settings</Tab>
+          <Tab value="rules">Flow rules</Tab>
           <Tab value="advanced">Advanced</Tab>
         </TabList>
         <TabPanels>
@@ -163,6 +165,10 @@ function confirmDeleteNetwork() {
 
           <TabPanel value="settings">
             <NetworkSettings :network-id="id" :network="network" @updated="load" />
+          </TabPanel>
+
+          <TabPanel value="rules">
+            <NetworkFlowRules :network-id="id" />
           </TabPanel>
 
           <TabPanel value="advanced">

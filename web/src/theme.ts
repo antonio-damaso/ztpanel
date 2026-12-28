@@ -1,5 +1,5 @@
-import { definePreset } from '@primeuix/themes'
-import Aura from '@primeuix/themes/aura'
+import { definePreset } from '@openvue/themes'
+import Aura from '@openvue/themes/aura'
 
 // A focused blue, matched to the design system chosen for ztpanel:
 // trustworthy/infra-tool blue as primary, neutral slate grays for

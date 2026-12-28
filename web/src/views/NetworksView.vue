@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { useToast } from 'primevue/usetoast'
-import { useConfirm } from 'primevue/useconfirm'
+import { useToast } from 'openvue/usetoast'
+import { useConfirm } from 'openvue/useconfirm'
 import { api, errorMessage } from '../api/client'
-import DataTable from 'primevue/datatable'
-import Column from 'primevue/column'
-import Button from 'primevue/button'
-import Tag from 'primevue/tag'
-import Dialog from 'primevue/dialog'
-import InputText from 'primevue/inputtext'
-import Skeleton from 'primevue/skeleton'
+import DataTable from 'openvue/datatable'
+import Column from 'openvue/column'
+import Button from 'openvue/button'
+import Tag from 'openvue/tag'
+import Dialog from 'openvue/dialog'
+import InputText from 'openvue/inputtext'
+import Skeleton from 'openvue/skeleton'
 
 interface NetworkSummary {
   id: string

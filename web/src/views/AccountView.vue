@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { useToast } from 'primevue/usetoast'
+import { useToast } from 'openvue/usetoast'
 import { api, errorMessage } from '../api/client'
 import { useAuthStore } from '../stores/auth'
-import Password from 'primevue/password'
-import Button from 'primevue/button'
-import Message from 'primevue/message'
+import Password from 'openvue/password'
+import Button from 'openvue/button'
+import Message from 'openvue/message'
 import ApiTokens from '../components/ApiTokens.vue'
 
 const route = useRoute()
