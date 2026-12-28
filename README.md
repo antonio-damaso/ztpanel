@@ -73,8 +73,8 @@ Early / work in progress. Currently implemented:
 - Network settings: routes, IP assignment pools, IPv4/IPv6 assign
   modes, DNS, auth tokens (the last of which the original ztncui never
   implemented editing for)
-- Flow rules: `GET`/`PUT /api/networks/{id}/rules`, compiled
-  server-side. Scripts are kept with their comments, see
+- Flow rules: an editor with syntax highlighting and line numbers,
+  compiled server-side, scripts kept with their comments, see
   [Flow rules](#flow-rules)
 - An "Advanced" panel with the network's raw controller JSON, collapsed
   by default, for debugging
