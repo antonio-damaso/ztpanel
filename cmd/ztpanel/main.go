@@ -13,6 +13,7 @@ import (
 	"github.com/antonio-damaso/ztpanel/internal/authsvc"
 	"github.com/antonio-damaso/ztpanel/internal/config"
 	"github.com/antonio-damaso/ztpanel/internal/orgsvc"
+	"github.com/antonio-damaso/ztpanel/internal/rulesvc"
 	"github.com/antonio-damaso/ztpanel/internal/ztapi"
 	"github.com/antonio-damaso/ztpanel/web"
 )
@@ -54,7 +55,12 @@ func main() {
 		log.Fatalf("could not open API token store: %v", err)
 	}
 
-	apiServer := api.NewServer(zt, users, sessions, orgs, audit, tokens)
+	ruleSources, err := rulesvc.NewStore(cfg.RuleSourcesFile())
+	if err != nil {
+		log.Fatalf("could not open the flow-rule source store: %v", err)
+	}
+
+	apiServer := api.NewServer(zt, users, sessions, orgs, audit, tokens, ruleSources)
 	webServer := web.Handler()
 
 	mux := http.NewServeMux()

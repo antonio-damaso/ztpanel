@@ -16,6 +16,7 @@ import (
 	"github.com/antonio-damaso/ztpanel/internal/auditsvc"
 	"github.com/antonio-damaso/ztpanel/internal/authsvc"
 	"github.com/antonio-damaso/ztpanel/internal/orgsvc"
+	"github.com/antonio-damaso/ztpanel/internal/rulesvc"
 	"github.com/antonio-damaso/ztpanel/internal/ztapi"
 )
 
@@ -25,9 +26,16 @@ import (
 type fakeController struct {
 	mu       sync.Mutex
 	networks map[string]map[string]any
-	members  map[string]map[string]map[string]any // networkID -> addr -> member
-	peers    []map[string]any
-	nextID   int
+	// dropRulesSource mimics the controller versions that accept a
+	// "rulesSource" field and silently discard it, which is why
+	// ztpanel keeps its own copy of the script.
+	dropRulesSource bool
+	// failWrites makes every network write fail, for checking what
+	// ztpanel does when the controller rejects a change.
+	failWrites bool
+	members    map[string]map[string]map[string]any // networkID -> addr -> member
+	peers      []map[string]any
+	nextID     int
 }
 
 func newFakeController() *fakeController {
@@ -62,6 +70,10 @@ func (f *fakeController) start(t *testing.T) *httptest.Server {
 
 		f.mu.Lock()
 		defer f.mu.Unlock()
+		if f.failWrites {
+			writeError(w, http.StatusInternalServerError, "controller write failed")
+			return
+		}
 		if id == "______" {
 			f.nextID++
 			id = "testnw" + itoa(f.nextID)
@@ -70,6 +82,9 @@ func (f *fakeController) start(t *testing.T) *httptest.Server {
 		if !ok {
 			net = map[string]any{"nwid": id}
 			f.members[id] = map[string]map[string]any{}
+		}
+		if f.dropRulesSource {
+			delete(fields, "rulesSource")
 		}
 		for k, v := range fields {
 			net[k] = v
@@ -209,7 +224,12 @@ func newTestEnv(t *testing.T) *testEnv {
 		t.Fatalf("apitoken.NewStore: %v", err)
 	}
 
-	s := NewServer(zt, users, sessions, orgs, audit, tokens)
+	ruleSources, err := rulesvc.NewStore(filepath.Join(dir, "rule-sources.json"))
+	if err != nil {
+		t.Fatalf("rulesvc.NewStore: %v", err)
+	}
+
+	s := NewServer(zt, users, sessions, orgs, audit, tokens, ruleSources)
 	httpServer := httptest.NewServer(s)
 	t.Cleanup(httpServer.Close)
 

@@ -73,6 +73,9 @@ Early / work in progress. Currently implemented:
 - Network settings: routes, IP assignment pools, IPv4/IPv6 assign
   modes, DNS, auth tokens (the last of which the original ztncui never
   implemented editing for)
+- Flow rules: `GET`/`PUT /api/networks/{id}/rules`, compiled
+  server-side. Scripts are kept with their comments, see
+  [Flow rules](#flow-rules)
 - An "Advanced" panel with the network's raw controller JSON, collapsed
   by default, for debugging
 - Panel user management (create, delete, reset password)
@@ -100,11 +103,57 @@ Early / work in progress. Currently implemented:
 - `internal/orgsvc` -- organizations: grouping networks and scoping
   access by role, stored locally since the controller has no such
   concept
+- `internal/zrules` -- flow-rule compiler and decompiler
+- `internal/rulesvc` -- the rule scripts themselves, kept locally
+  because controllers do not reliably store them
 - `internal/auditsvc` -- the append-only activity log
 - `internal/api` -- REST handlers
 - `internal/config` -- environment-based configuration
 - `web/` -- Vue 3 + PrimeVue frontend (Vite), embedded into the Go
   binary at build time via `go:embed`
+
+## Flow rules
+
+The controller stores rules only compiled: a flat array of match
+objects, each ended by an action. Editing them needs both directions,
+so `internal/zrules` compiles a script to that array and back.
+
+It is written from ZeroTier's documented syntax, not from their
+compiler, which is GPL-2.0 and cannot go into an MIT binary. Verified
+three ways: unit tests per construct, a differential test against the
+reference over generated scripts, and real scripts compiled
+byte-identically to what a production controller holds:
+
+```sh
+ZRULES_CORPUS=/path/to/corpus go test ./internal/zrules/
+```
+
+with `<name>.rules` / `<name>.expected.json` pairs; skipped if unset.
+
+Three divergences from the reference, all cases where it is wrong:
+
+- `chr a,b` ORs the masks. The reference keeps only the last flag.
+- MAC addresses round-trip. The reference mangles them
+  (`aa:bb:cc:dd:ee:ff` -> `aa:b:b:c:c:d:d:e:`).
+- An action without match conditions compiles like any other. The
+  reference silently drops every statement after one, so
+  `accept ; drop ;` loses the `drop`.
+
+Tags and capabilities can be matched, not yet defined.
+
+### Where the script lives
+
+The compiled array on the controller is authoritative. The script is
+the human form of it, and the controller is not a reliable place to
+keep it: some versions store `rulesSource`, others accept and discard
+it, and on those every reload loses the comments.
+
+So ztpanel writes `rulesSource` and keeps its own copy in
+`rule-sources.json`. A stored script is only offered for editing if it
+still compiles to the rules in force -- otherwise the rules were
+changed elsewhere and the script would misrepresent them, so one is
+reconstructed from the rules instead. Deleting a network drops its
+script.
 
 ## Running it
 
