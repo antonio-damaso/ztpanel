@@ -17,6 +17,7 @@ import Tag from 'primevue/tag'
 import Skeleton from 'primevue/skeleton'
 import NetworkMembers from '../components/NetworkMembers.vue'
 import NetworkSettings from '../components/NetworkSettings.vue'
+import NetworkFlowRules from '../components/NetworkFlowRules.vue'
 import NetworkAdvanced from '../components/NetworkAdvanced.vue'
 
 const props = defineProps<{ id: string }>()
@@ -130,6 +131,7 @@ function confirmDeleteNetwork() {
           <Tab value="overview">Overview</Tab>
           <Tab value="members">Members</Tab>
           <Tab value="settings">Settings</Tab>
+          <Tab value="rules">Flow rules</Tab>
           <Tab value="advanced">Advanced</Tab>
         </TabList>
         <TabPanels>
@@ -163,6 +165,10 @@ function confirmDeleteNetwork() {
 
           <TabPanel value="settings">
             <NetworkSettings :network-id="id" :network="network" @updated="load" />
+          </TabPanel>
+
+          <TabPanel value="rules">
+            <NetworkFlowRules :network-id="id" />
           </TabPanel>
 
           <TabPanel value="advanced">

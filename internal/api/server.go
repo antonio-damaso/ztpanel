@@ -17,6 +17,7 @@ import (
 	"github.com/antonio-damaso/ztpanel/internal/authsvc"
 	"github.com/antonio-damaso/ztpanel/internal/orgsvc"
 	"github.com/antonio-damaso/ztpanel/internal/ratelimit"
+	"github.com/antonio-damaso/ztpanel/internal/rulesvc"
 	"github.com/antonio-damaso/ztpanel/internal/ztapi"
 )
 
@@ -37,14 +38,16 @@ type Server struct {
 	orgs         *orgsvc.Store
 	audit        *auditsvc.Log
 	tokens       *apitoken.Store
+	ruleSources  *rulesvc.Store
 	loginLimiter *ratelimit.Limiter
 	setupLimiter *ratelimit.Limiter
 	mux          *http.ServeMux
 }
 
-func NewServer(zt *ztapi.Client, users *authsvc.UserStore, sessions *authsvc.SessionSigner, orgs *orgsvc.Store, audit *auditsvc.Log, tokens *apitoken.Store) *Server {
+func NewServer(zt *ztapi.Client, users *authsvc.UserStore, sessions *authsvc.SessionSigner, orgs *orgsvc.Store, audit *auditsvc.Log, tokens *apitoken.Store, ruleSources *rulesvc.Store) *Server {
 	s := &Server{
 		zt: zt, users: users, sessions: sessions, orgs: orgs, audit: audit, tokens: tokens,
+		ruleSources:  ruleSources,
 		loginLimiter: ratelimit.New(loginRateLimit, rateLimitWindow),
 		setupLimiter: ratelimit.New(setupRateLimit, rateLimitWindow),
 		mux:          http.NewServeMux(),
@@ -76,6 +79,9 @@ func (s *Server) routes() {
 	s.mux.HandleFunc("GET /api/networks/{id}", s.requireAuth(s.handleGetNetwork))
 	s.mux.HandleFunc("PATCH /api/networks/{id}", s.requireAuth(s.handleUpdateNetwork))
 	s.mux.HandleFunc("DELETE /api/networks/{id}", s.requireAuth(s.handleDeleteNetwork))
+
+	s.mux.HandleFunc("GET /api/networks/{id}/rules", s.requireAuth(s.handleGetRules))
+	s.mux.HandleFunc("PUT /api/networks/{id}/rules", s.requireAuth(s.handleUpdateRules))
 
 	s.mux.HandleFunc("GET /api/networks/{id}/members", s.requireAuth(s.handleListMembers))
 	s.mux.HandleFunc("GET /api/networks/{id}/members/{addr}", s.requireAuth(s.handleGetMember))

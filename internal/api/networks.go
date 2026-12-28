@@ -1,6 +1,7 @@
 package api
 
 import (
+	"log"
 	"net/http"
 	"sort"
 )
@@ -126,6 +127,11 @@ func (s *Server) handleDeleteNetwork(w http.ResponseWriter, r *http.Request) {
 	if err := s.zt.DeleteNetwork(id); err != nil {
 		writeError(w, http.StatusBadGateway, "could not delete network: "+err.Error())
 		return
+	}
+	// Drop the stored rules script too, so recreating a network under
+	// the same ID does not inherit rules text describing the old one.
+	if err := s.ruleSources.Delete(id); err != nil {
+		log.Printf("could not drop the stored rules script for %s: %v", id, err)
 	}
 	s.audit.Record(userFromContext(r), "deleted network", name, "")
 	writeJSON(w, http.StatusOK, nil)

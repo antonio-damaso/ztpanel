@@ -55,6 +55,12 @@ func (c Config) TokensFile() string {
 	return filepath.Join(c.DataDir, "tokens.json")
 }
 
+// RuleSourcesFile holds the human-written flow-rule scripts, which
+// controllers do not reliably keep themselves.
+func (c Config) RuleSourcesFile() string {
+	return filepath.Join(c.DataDir, "rule-sources.json")
+}
+
 func getenv(key, fallback string) string {
 	if v := os.Getenv(key); v != "" {
 		return v
