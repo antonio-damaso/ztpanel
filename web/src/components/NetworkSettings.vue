@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useToast } from 'primevue/usetoast'
+import { useToast } from 'openvue/usetoast'
 import { api, errorMessage } from '../api/client'
-import Accordion from 'primevue/accordion'
-import AccordionPanel from 'primevue/accordionpanel'
-import AccordionHeader from 'primevue/accordionheader'
-import AccordionContent from 'primevue/accordioncontent'
-import DataTable from 'primevue/datatable'
-import Column from 'primevue/column'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
-import Checkbox from 'primevue/checkbox'
-import Textarea from 'primevue/textarea'
+import Accordion from 'openvue/accordion'
+import AccordionPanel from 'openvue/accordionpanel'
+import AccordionHeader from 'openvue/accordionheader'
+import AccordionContent from 'openvue/accordioncontent'
+import DataTable from 'openvue/datatable'
+import Column from 'openvue/column'
+import Button from 'openvue/button'
+import InputText from 'openvue/inputtext'
+import Checkbox from 'openvue/checkbox'
+import Textarea from 'openvue/textarea'
 
 interface Route { target: string; via: string | null }
 interface IpPool { ipRangeStart: string; ipRangeEnd: string }

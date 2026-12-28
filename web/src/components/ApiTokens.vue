@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { useToast } from 'primevue/usetoast'
-import { useConfirm } from 'primevue/useconfirm'
+import { useToast } from 'openvue/usetoast'
+import { useConfirm } from 'openvue/useconfirm'
 import { api, errorMessage } from '../api/client'
-import DataTable from 'primevue/datatable'
-import Column from 'primevue/column'
-import Button from 'primevue/button'
-import Dialog from 'primevue/dialog'
-import InputText from 'primevue/inputtext'
-import InputNumber from 'primevue/inputnumber'
-import Checkbox from 'primevue/checkbox'
-import Message from 'primevue/message'
-import Tag from 'primevue/tag'
+import DataTable from 'openvue/datatable'
+import Column from 'openvue/column'
+import Button from 'openvue/button'
+import Dialog from 'openvue/dialog'
+import InputText from 'openvue/inputtext'
+import InputNumber from 'openvue/inputnumber'
+import Checkbox from 'openvue/checkbox'
+import Message from 'openvue/message'
+import Tag from 'openvue/tag'
 
 interface ApiToken {
   id: string

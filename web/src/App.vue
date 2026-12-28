@@ -2,8 +2,8 @@
 import { useRoute } from 'vue-router'
 import { useAuthStore } from './stores/auth'
 import AppShell from './components/AppShell.vue'
-import Toast from 'primevue/toast'
-import ConfirmDialog from 'primevue/confirmdialog'
+import Toast from 'openvue/toast'
+import ConfirmDialog from 'openvue/confirmdialog'
 
 const route = useRoute()
 const auth = useAuthStore()

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
-import { useToast } from 'primevue/usetoast'
+import { useToast } from 'openvue/usetoast'
 import axios from 'axios'
 import { api, errorMessage } from '../api/client'
-import Button from 'primevue/button'
-import Message from 'primevue/message'
-import Skeleton from 'primevue/skeleton'
-import Tag from 'primevue/tag'
+import Button from 'openvue/button'
+import Message from 'openvue/message'
+import Skeleton from 'openvue/skeleton'
+import Tag from 'openvue/tag'
 
 interface RuleError {
   line: number

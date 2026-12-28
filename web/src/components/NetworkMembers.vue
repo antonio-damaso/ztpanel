@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { useToast } from 'primevue/usetoast'
-import { useConfirm } from 'primevue/useconfirm'
+import { useToast } from 'openvue/usetoast'
+import { useConfirm } from 'openvue/useconfirm'
 import { api, errorMessage } from '../api/client'
-import DataTable from 'primevue/datatable'
-import Column from 'primevue/column'
-import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
-import Checkbox from 'primevue/checkbox'
-import Skeleton from 'primevue/skeleton'
+import DataTable from 'openvue/datatable'
+import Column from 'openvue/column'
+import Button from 'openvue/button'
+import InputText from 'openvue/inputtext'
+import Checkbox from 'openvue/checkbox'
+import Skeleton from 'openvue/skeleton'
 import StatusPill from './StatusPill.vue'
 
 const props = defineProps<{ networkId: string; controllerAddress?: string }>()

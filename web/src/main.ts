@@ -1,8 +1,8 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import PrimeVue from 'primevue/config'
-import ToastService from 'primevue/toastservice'
-import ConfirmationService from 'primevue/confirmationservice'
+import PrimeVue from 'openvue/config'
+import ToastService from 'openvue/toastservice'
+import ConfirmationService from 'openvue/confirmationservice'
 import 'primeicons/primeicons.css'
 
 import './style.css'

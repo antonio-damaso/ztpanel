@@ -4,11 +4,11 @@ import { useRouter } from 'vue-router'
 import { useSetupStore } from '../stores/setup'
 import { useAuthStore } from '../stores/auth'
 import { api, errorMessage } from '../api/client'
-import InputText from 'primevue/inputtext'
-import Password from 'primevue/password'
-import Button from 'primevue/button'
-import Message from 'primevue/message'
-import ProgressSpinner from 'primevue/progressspinner'
+import InputText from 'openvue/inputtext'
+import Password from 'openvue/password'
+import Button from 'openvue/button'
+import Message from 'openvue/message'
+import ProgressSpinner from 'openvue/progressspinner'
 
 const router = useRouter()
 const setup = useSetupStore()
@@ -67,7 +67,7 @@ async function handleSubmit() {
       <p class="auth-subtitle">Welcome -- let's set up your admin account</p>
 
       <div v-if="checkingController" class="zp-row" style="justify-content: center; margin-bottom: 16px">
-        <ProgressSpinner style="width: 24px; height: 24px" :stroke-width="6" />
+        <ProgressSpinner style="width: 24px; height: 24px" stroke-width="6" />
       </div>
       <Message v-else-if="setup.controllerReachable" severity="success" :closable="false" class="auth-controller-status">
         Connected to the ZeroTier controller{{ setup.controllerVersion ? ` (v${setup.controllerVersion})` : '' }}.
